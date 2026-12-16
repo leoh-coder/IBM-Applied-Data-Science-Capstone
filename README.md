@@ -39,26 +39,31 @@ Ao prever o sucesso de pouso com base em variaveis da missao (site de lancamento
 - Site, orbita e massa de payload influenciam o resultado de pouso.
 - Mapas Folium confirmam concentracao costeira dos lancamentos.
 - Dashboard Dash (pizza e dispersao) facilita comparacao entre sites e cargas.
-- Melhor modelo nesta execucao: **Decision Tree** com acuracia de teste em torno de **0.9444**.
+- Os modelos ficaram **empatados na validacao cruzada** (cerca de 0.81 a 0.85). O **KNN** teve a melhor media (0.848); a Decision Tree, que parece melhor no teste, foi a pior na validacao cruzada (0.806). Veja a nota abaixo.
 
 ### Comparacao de Acuracia dos Modelos
 
-| Modelo | Acuracia |
-|---|---|
-| Regressao Logistica | 0.8333 |
-| SVM | 0.8333 |
-| Decision Tree | 0.9444 |
-| KNN | 0.8333 |
+| Modelo | Acuracia no teste (18 amostras) | Validacao cruzada (media +/- desvio) |
+|---|---|---|
+| Regressao Logistica | 0.8333 | 0.8324 +/- 0.0727 |
+| SVM | 0.8333 | 0.8333 +/- 0.0722 |
+| Decision Tree | 0.9444 | 0.8057 +/- 0.0692 |
+| KNN | 0.8333 | 0.8476 +/- 0.0512 |
+
+> **Como ler:** o conjunto de teste tem so **18 amostras**, entao 0.9444 equivale a 17 acertos e
+> uma amostra a mais ou a menos muda o resultado em mais de 5 pontos percentuais. A validacao
+> cruzada usa mais dados e e a comparacao mais confiavel: os quatro modelos ficam dentro da
+> margem de erro um do outro, sem um vencedor claro. Valores obtidos nos notebooks; o
+> `random_state` esta fixo no `train_test_split`.
 
 ## Arquivos do Repositorio
 
 - `spacex_dash_app.py` - Aplicacao interativa em Plotly Dash
 - `spacex_launch_dash.csv` - Base usada no dashboard
 - `spacex_launch_geo.csv` - Base geoespacial usada no Folium
-- `my_data1.db` - Banco SQLite usado nas consultas SQL
+- `my_data1.db` - Banco SQLite criado pelo notebook 4 (nao fica versionado)
 - `spacex_dash_app_screenshot.png` - Captura de tela do dashboard
-- `DS-Capstone-Coursera.pdf` - Versao final da apresentacao em PDF
-- `ds-capstone-template-coursera.pptx` - Arquivo editavel da apresentacao
+- `ds-capstone-ibm-pt-br.pdf` - Apresentacao final em PDF (portugues)
 
 ## Preview do Dashboard
 
@@ -69,7 +74,7 @@ Ao prever o sucesso de pouso com base em variaveis da missao (site de lancamento
 1. Instale as dependencias:
 
 ```bash
-pip install pandas numpy matplotlib seaborn plotly dash folium scikit-learn sqlalchemy ipython-sql
+pip install -r requirements.txt
 ```
 
 2. Execute os notebooks na ordem (`1` ate `7`).
@@ -87,10 +92,6 @@ http://127.0.0.1:8060
 
 ## Entregaveis
 
-- Apresentacao final: `DS-Capstone-Coursera.pdf`
-- Fonte da apresentacao: `ds-capstone-template-coursera.pptx`
+- Apresentacao final (PDF, em portugues): `ds-capstone-ibm-pt-br.pdf`
+- O arquivo editavel da apresentacao (`.pptx`) nao esta neste repositorio.
 
-## Formato da Apresentacao
-
-- O template segue o requisito do curso com **54 slides**.
-- A versao final do deck foi feita em **portugues e ingles**.
