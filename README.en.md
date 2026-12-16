@@ -39,26 +39,30 @@ By predicting landing success from mission variables (launch site, orbit, payloa
 - Site, orbit, and payload mass influence landing outcome.
 - Folium maps confirmed coastal concentration of launch infrastructure.
 - Dash views (pie + scatter) improved comparison across sites and payload ranges.
-- Best model in this run: **Decision Tree** with test accuracy around **0.9444**.
+- The models are **statistically tied under cross-validation** (about 0.81 to 0.85). **KNN** has the best mean (0.848); the Decision Tree, which looks best on the test set, is the worst in cross-validation (0.806). See the note below.
 
 ### Model Accuracy Comparison
 
-| Model | Accuracy |
-|---|---|
-| Logistic Regression | 0.8333 |
-| SVM | 0.8333 |
-| Decision Tree | 0.9444 |
-| KNN | 0.8333 |
+| Model | Test accuracy (18 samples) | Cross-validation (mean +/- std) |
+|---|---|---|
+| Logistic Regression | 0.8333 | 0.8324 +/- 0.0727 |
+| SVM | 0.8333 | 0.8333 +/- 0.0722 |
+| Decision Tree | 0.9444 | 0.8057 +/- 0.0692 |
+| KNN | 0.8333 | 0.8476 +/- 0.0512 |
+
+> **How to read this:** the test set has only **18 samples**, so 0.9444 is 17 correct predictions,
+> and one sample more or less moves the result by over 5 percentage points. Cross-validation uses
+> more data and is the more reliable comparison: all four models are within each other's margin
+> of error, with no clear winner.
 
 ## Repository Files
 
 - `spacex_dash_app.py` - Interactive Plotly Dash app
 - `spacex_launch_dash.csv` - Dataset used by the dashboard
 - `spacex_launch_geo.csv` - Geospatial dataset used in Folium notebook
-- `my_data1.db` - SQLite database used in SQL tasks
+- `my_data1.db` - SQLite database created by notebook 4 (not versioned)
 - `spacex_dash_app_screenshot.png` - Dashboard screenshot
-- `DS-Capstone-Coursera.pdf` - Final presentation in PDF
-- `ds-capstone-template-coursera.pptx` - Editable presentation source
+- `ds-capstone-ibm-pt-br.pdf` - Final presentation in PDF (Portuguese)
 
 ## Dashboard Preview
 
@@ -69,7 +73,7 @@ By predicting landing success from mission variables (launch site, orbit, payloa
 1. Install dependencies:
 
 ```bash
-pip install pandas numpy matplotlib seaborn plotly dash folium scikit-learn sqlalchemy ipython-sql
+pip install -r requirements.txt
 ```
 
 2. Run notebooks in order (`1` to `7`).
@@ -87,10 +91,6 @@ http://127.0.0.1:8060
 
 ## Deliverables
 
-- Final presentation: `DS-Capstone-Coursera.pdf`
-- Presentation source: `ds-capstone-template-coursera.pptx`
+- Final presentation (PDF, in Portuguese): `ds-capstone-ibm-pt-br.pdf`
+- The editable presentation file (`.pptx`) is not included in this repository.
 
-## Presentation Format
-
-- The template follows the course requirement with **54 slides**.
-- The final version of the deck was made in **Portuguese and English**.
