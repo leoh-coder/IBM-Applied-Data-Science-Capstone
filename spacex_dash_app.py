@@ -54,6 +54,7 @@ app.layout = html.Div(
             value="ALL",
             placeholder="Select a launch site",
             searchable=True,
+            clearable=False,
         ),
         html.Br(),
         html.Div(dcc.Graph(id="success-pie-chart")),
