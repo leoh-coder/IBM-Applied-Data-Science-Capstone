@@ -76,7 +76,10 @@ By predicting landing success from mission variables (launch site, orbit, payloa
 pip install -r requirements.txt
 ```
 
-2. Run notebooks in order (`1` to `7`).
+2. Open the notebooks with `jupyter notebook`. They need internet: notebook 1 uses the SpaceX API,
+   notebook 2 uses Wikipedia, and notebooks 3 to 7 download their data from a copy of the course
+   files hosted by IBM. Each notebook reads that copy, not the output of the previous one, so any
+   of them can be run on its own; if the IBM address goes offline, those notebooks stop working.
 3. Start the dashboard:
 
 ```bash

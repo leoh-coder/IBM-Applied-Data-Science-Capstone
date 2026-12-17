@@ -77,7 +77,10 @@ Ao prever o sucesso de pouso com base em variaveis da missao (site de lancamento
 pip install -r requirements.txt
 ```
 
-2. Execute os notebooks na ordem (`1` ate `7`).
+2. Abra os notebooks com `jupyter notebook`. Eles precisam de internet: o 1 usa a API da SpaceX,
+   o 2 usa a Wikipedia e os de 3 a 7 baixam os dados de uma cópia do curso hospedada pela IBM.
+   Cada notebook lê essa cópia, não o resultado do anterior, então dá para rodar qualquer um
+   sozinho; se o endereço da IBM sair do ar, esses notebooks deixam de funcionar.
 3. Inicie o dashboard:
 
 ```bash
